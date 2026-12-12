@@ -1,0 +1,38 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#101010;--panel:#191919;--yellow:#ffed69;--green:#12a95f;--white:#fff}
+body{min-height:100vh;background:#101010;color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+.topbar{height:76px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #333}
+.menu-btn{width:44px;height:44px;border-radius:13px;border:1px solid #444;background:#202020;color:var(--yellow);font-size:27px;cursor:pointer}
+.brand{color:#fff;font-size:20px;font-weight:900;letter-spacing:1px}
+.brand span{color:#fff}
+.profile-btn{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#202020;border:1px solid #444;color:#fff;font-size:22px;text-decoration:none}
+.live{display:none}
+.radio-panel{min-height:calc(100vh - 130px);margin:24px 18px 20px;padding:45px 20px 35px;border:1px solid #383838;border-radius:36px;background:linear-gradient(145deg,#202020,#141414);display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 12px 35px #0005}
+h1{font-size:clamp(37px,10vw,54px);font-weight:900;letter-spacing:-2px;color:var(--yellow);margin:5px 0 13px}
+h1 span{color:#fff}
+.slogan{font-size:clamp(10px,3vw,13px);font-weight:700;letter-spacing:2px;color:#ccc;line-height:1.6}
+.mic-icon{width:190px;height:190px;max-width:65vw;max-height:65vw;margin:95px 0 35px;border:1px solid #766b28;border-radius:50%;display:grid;place-items:center;background:#171717;font-size:78px;box-shadow:0 0 40px #e8d44a18}
+.eyebrow{color:var(--yellow);font-size:22px;font-weight:900;letter-spacing:4px;margin:0 0 35px}
+.now-playing{font-size:17px;font-weight:700;color:#ddd;margin-bottom:58px}
+.play-btn{width:145px;height:145px;border:0;border-radius:50%;background:var(--yellow);color:#111;font-size:43px;cursor:pointer;box-shadow:0 0 0 10px #ffed6918,0 0 35px #ffed6930;transition:transform .2s}
+.play-btn:active{transform:scale(.93)}
+.player-status{margin-top:38px;color:var(--yellow);font-size:14px;font-weight:800;letter-spacing:2px}
+.visualizer{height:35px;display:flex;align-items:center;justify-content:center;gap:9px;margin:35px 0 12px}
+.visualizer span{width:8px;height:10px;border-radius:8px;background:var(--yellow);animation:wave .8s ease-in-out infinite alternate}
+.visualizer span:nth-child(2n){animation-delay:.2s}
+.visualizer span:nth-child(3n){animation-delay:.4s}
+.visualizer:not(.active) span{animation-play-state:paused;height:9px}
+.connection{font-size:11px;color:#aaa;margin:5px 0 0}
+.connection i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#19b86b;margin-right:6px}
+.donate-btn{width:min(100%,360px);min-height:58px;margin-top:30px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;background:linear-gradient(100deg,#13ad63,#087b43);border:1px solid #38d98a;color:#fff;text-decoration:none;font-size:15px;font-weight:900;letter-spacing:1px;box-shadow:0 7px 24px #13b96b25}
+.donate-btn:active{transform:scale(.98)}
+footer{text-align:center;padding:20px;color:#888;font-size:11px;border-top:1px solid #252525}
+.side-menu{position:fixed;z-index:20;top:0;left:-290px;width:270px;height:100vh;padding:75px 22px 30px;background:#090909;border-right:1px solid var(--yellow);display:flex;flex-direction:column;gap:14px;transition:left .3s ease}
+.side-menu.open{left:0}
+.side-menu h2{color:var(--yellow);font-size:23px;letter-spacing:2px;margin-bottom:20px}
+.side-menu h2 span{color:#fff}
+.side-menu a{display:flex;align-items:center;min-height:50px;padding:0 15px;border:1px solid #333;border-radius:11px;background:#171717;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.side-menu a:active,.side-menu a.active{background:#123322;border-color:var(--green);color:var(--yellow)}
+.close-btn{position:absolute;top:15px;right:20px;border:0;background:none;color:var(--yellow);font-size:30px}
+@keyframes wave{to{height:29px}}
+@media(max-width:390px){.radio-panel{margin:16px 12px;padding:35px 15px 28px;border-radius:28px}.mic-icon{margin-top:65px;width:155px;height:155px;font-size:65px}.now-playing{margin-bottom:42px}.play-btn{width:125px;height:125px}.brand{font-size:17px}.visualizer{gap:7px}}

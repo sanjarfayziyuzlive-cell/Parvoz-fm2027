@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>PARVOZ FM — Profil</title>
+
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:0;
+ background:#071A18;
+ color:#F1FFF9;
+ font-family:Arial,sans-serif;
+ font-size:14px;
+}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:760px;margin:auto;padding:14px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.back{
+ color:#B8D8CD;text-decoration:none;background:#0D2722;
+ border:1px solid #28564C;border-radius:10px;padding:8px 12px;
+}
+.logo{font-size:18px;font-weight:800;letter-spacing:1px}
+.logo span,.eyebrow{color:#55C7A7}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700}
+h1{font-size:23px;margin:7px 0}
+.subtitle{font-size:12px;color:#A3C8BB;line-height:1.5;margin:0 0 16px}
+
+.hero{
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:12px;padding:14px;
+ background:linear-gradient(140deg,#16483D,#0C2924 65%,#102F29);
+ border:1px solid #347565;border-radius:17px;
+ box-shadow:0 8px 25px #0004;
+}
+.identity{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar-wrap{position:relative;width:68px;height:68px;flex-shrink:0}
+.avatar{
+ width:68px;height:68px;border-radius:50%;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-size:30px;background:#123B32;border:2px solid #55C7A7;
+}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+#photo{display:none}
+.upload{
+ position:absolute;right:-3px;bottom:0;width:23px;height:23px;
+ border-radius:50%;display:grid;place-items:center;
+ background:#24A889;color:white;border:2px solid #071A18;
+}
+.name{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.user{font-size:12px;color:#72D9B9;margin:4px 0}
+.member{
+ display:inline-block;background:#16483B;color:#A6F1D9;
+ padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700;
+}
+.edit,.login{
+ border:1px solid #397B68;border-radius:10px;padding:10px 12px;
+ font-size:11px;font-weight:700;
+}
+.edit{background:#17483C;color:#E8FFF7}
+.login{
+ background:linear-gradient(100deg,#167A68,#28A98B);
+ color:white;border:0;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 20px}
+.stat{
+ display:flex;flex-direction:column;align-items:center;gap:4px;
+ padding:11px 5px;border-radius:12px;
+ background:linear-gradient(145deg,#12372F,#0D2823);
+ border:1px solid #28584B;
+}
+.stat b{font-size:19px;color:#8BE5C6}
+.stat span{font-size:10px;color:#A3C8BB}
+
+.section{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:19px 0 9px;
+}
+.section h2{font-size:13px;margin:0;color:#A9D7C8}
+.section small{font-size:9px;color:#6FAE98}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.feature{
+ position:relative;min-width:0;min-height:76px;
+ display:flex;flex-direction:column;align-items:flex-start;
+ text-align:left;gap:4px;padding:10px;
+ border-radius:12px;border:1px solid #28584B;
+ background:linear-gradient(145deg,#143A32,#0D2924);
+ color:#F0FFF9;box-shadow:0 3px 10px #0002;
+}
+.feature .ico{
+ width:27px;height:27px;display:grid;place-items:center;
+ border-radius:8px;background:#205747;font-size:15px;
+}
+.feature strong{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.feature small{font-size:9px;line-height:1.35;color:#A3C8BB}
+.feature em{position:absolute;right:8px;top:8px;font-size:9px;color:#8BE5C6}
+.vip{background:linear-gradient(145deg,#17483B,#102D26);border-color:#4A987D}
+.vip .ico,.sponsor .ico{background:#286D56}
+.sponsor{background:linear-gradient(145deg,#17483B,#102D26);border-color:#397B68}
+
+.banner{
+ margin-top:18px;padding:14px;border-radius:14px;
+ background:linear-gradient(120deg,#16483B,#103027);
+ border:1px solid #397B68;
+}
+.banner h3{font-size:13px;margin:0 0 7px;color:#A6F1D9}
+.banner p{font-size:11px;line-height:1.5;color:#C0DCD1;margin:0 0 10px}
+.banner button{
+ padding:8px 12px;border-radius:9px;
+ border:1px solid #65C9A7;background:transparent;
+ color:#A6F1D9;font-size:10px;font-weight:700;
+}
+.footer{text-align:center;padding:20px 0 8px;color:#659886;font-size:9px}
+.toast{
+ display:none;position:fixed;left:50%;bottom:22px;
+ transform:translateX(-50%);width:max-content;max-width:90%;
+ padding:12px 16px;border-radius:12px;
+ background:#16483B;border:1px solid #55A98A;
+ color:#F0FFF9;font-size:12px;z-index:10;
+}
+button{transition:transform .18s,filter .18s}
+button:active{transform:scale(.98);filter:brightness(1.15)}
+
+@media(min-width:600px){
+ .wrap{padding:22px}
+ .hero{padding:18px}
+ .feature{min-height:88px;padding:12px}
+}
+@media(max-width:360px){
+ .wrap{padding:10px}
+ .grid{gap:6px}
+ .feature{padding:8px;min-height:72px}
+ .feature strong{font-size:10px}
+ .feature small{font-size:8px}
+ .avatar-wrap,.avatar{width:58px;height:58px}
+ .name{font-size:15px}
+}
+</style>
+
+
+</head>
+<body>
+<div class="wrap">
+
+ <div class="top">
+  <a class="back" href="../index.html">← Ortga</a>
+  <div class="logo">PARVOZ <span>FM</span></div>
+ </div>
+
+ <div class="eyebrow">PARVOZ FM COMMUNITY</div>
+ <h1>Mening profilim</h1>
+ <p class="subtitle">Sizning shaxsiy kabinetingiz. Yutuqlar, imkoniyatlar va yangi marralar.</p>
+
+ <div class="hero">
+  <div class="identity">
+   <div class="avatar-wrap">
+    <div class="avatar" id="avatar">👤</div>
+    <label class="upload" for="photo">+</label>
+    <input type="file" id="photo" accept="image/*">
+   </div>
+   <div>
+    <div class="name" id="displayName">Mehmon</div>
+    <div class="user" id="displayUser">@username</div>
+    <div class="member">✦ PARVOZ FM A'ZOSI</div>
+   </div>
+  </div>
+  <button class="edit" onclick="editProfile()">✎ PROFILNI TAHRIRLASH</button>
+  <button class="login" onclick="notify('Telegram login server va domen ulangach faollashadi.')">✈ TELEGRAM ORQALI KIRISH</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><b>0</b><span>Ballar</span></div>
+  <div class="stat"><b>0</b><span>Yutuqlar</span></div>
+  <div class="stat"><b>—</b><span>Reyting</span></div>
+ </div>
+
+ <div class="section"><h2>MENING NATIJALARIM</h2><small>01 / 05</small></div>
+ <div class="grid">
+  <button class="feature" onclick="notify('Yutuqlar tizimi keyingi bosqichda ulanadi.')"><div class="ico">🏆</div><strong>Mening yutuqlarim</strong><small>Erishilgan natijalar va nishonlar</small></button>
+  <button class="feature" onclick="notify('PARVOZ reytingi server ulangach ishlaydi.')"><div class="ico">🥇</div><strong>PARVOZ reytingi</strong><small>Eng faol tinglovchilar</small></button>
+  <button class="feature" onclick="notify('Darajalar tizimi keyingi bosqichda ulanadi.')"><div class="ico">⭐</div><strong>PARVOZ darajalari</strong><small>Yangi maqomlarga erishing</small></button>
+  <button class="feature" onclick="notify('Mavsumiy chempionat tez orada ishga tushadi.')"><div class="ico">🏅</div><strong>Mavsumiy chempionat</strong><small>Oylik bellashuv va TOP-10</small></button>
+ </div>
+
+ <div class="section"><h2>BONUS VA IMKONIYATLAR</h2><small>02 / 05</small></div>
+ <div class="grid">
+  <button class="feature" onclick="notify('Kunlik bonus server ulangach beriladi.')"><div class="ico">🔥</div><strong>Kunlik faollik</strong><small>Har kungi bonus ballar</small></button>
+  <button class="feature" onclick="notify('Sovg‘alar markazi keyingi bosqichda ulanadi.')"><div class="ico">🎁</div><strong>Sovg‘alar markazi</strong><small>Ballarni sovg‘alarga almashtirish</small></button>
+  <button class="feature" onclick="notify('Do‘st taklif qilish tizimi keyin ulanadi.')"><div class="ico">👥</div><strong>Do‘stlarni taklif qilish</strong><small>Takliflar va bonuslar</small></button>
+  <button class="feature vip" onclick="notify('VIP klub qoidalari va a’zolik tizimi tayyorlanmoqda.')"><div class="ico">👑</div><strong>VIP klub</strong><small>Maxsus maqom va imtiyozlar</small><em>VIP</em></button>
+ </div>
+
+ <div class="section"><h2>MENING SHAXSIY OLAMIM</h2><small>03 / 05</small></div>
+ <div class="grid">
+  <button class="feature" onclick="notify('Sevimlilar bo‘limi audio arxiv bilan ulanadi.')"><div class="ico">❤️</div><strong>Sevimlilarim</strong><small>Saqlangan audio va materiallar</small></button>
+  <button class="feature" onclick="notify('Shaxsiy xabarlar tizimi keyin ulanadi.')"><div class="ico">✉️</div><strong>Shaxsiy xabarlar</strong><small>PARVOZ FM jamoasidan xabarlar</small></button>
+  <button class="feature" onclick="notify('Profil bezaklari keyingi bosqichda ishlaydi.')"><div class="ico">🎨</div><strong>Profil bezagi</strong><small>Avatar ramkasi va fonlar</small></button>
+  <button class="feature" onclick="notify('Tinglash tarixi audio tizimiga ulanadi.')"><div class="ico">🎧</div><strong>Tinglash tarixi</strong><small>Tinglangan materiallar</small></button>
+ </div>
+
+ <div class="section"><h2>MENING VITRINAM</h2><small>04 / 05</small></div>
+ <div class="grid">
+  <button class="feature sponsor" onclick="notify('Homiyning maqomi va hissasi serverda qayd etiladi.')"><div class="ico">🤝</div><strong>PARVOZ homiysi</strong><small>Loyihani qo‘llab-quvvatlash maqomi</small></button>
+  <button class="feature" onclick="notify('Vitrinangiz yutuqlar tizimi bilan ulanadi.')"><div class="ico">🖼️</div><strong>Mening vitrinam</strong><small>Nishonlar, maqom va sertifikatlar</small></button>
+  <button class="feature" onclick="notify('Maxsus sertifikatlar keyin faollashtiriladi.')"><div class="ico">📜</div><strong>Maxsus sertifikatlar</strong><small>Tanlov va loyihalardagi natijalar</small></button>
+ </div>
+
+ <div class="section"><h2>QO‘SHIMCHA IMKONIYATLAR</h2><small>05 / 05</small></div>
+ <div class="grid">
+  <button class="feature" onclick="notify('Xabarnomalar tizimi serverga ulanadi.')"><div class="ico">🔔</div><strong>Xabarnomalar</strong><small>Yangilik va muhim e'lonlar</small></button>
+  <button class="feature" onclick="notify('Maxfiylik sozlamalari keyingi bosqichda qo‘shiladi.')"><div class="ico">🔐</div><strong>Maxfiylik va xavfsizlik</strong><small>Profil va hisob sozlamalari</small></button>
+ </div>
+
+ <div class="banner">
+  <h3>👑 PARVOZ FM — VIP KLUB</h3>
+  <p>Maxsus maqom, alohida imkoniyatlar va PARVOZ FM hamjamiyatidagi o‘z o‘rningiz.</p>
+  <button onclick="notify('VIP klub haqida ma’lumot tez orada e’lon qilinadi.')">VIP KLUB HAQIDA</button>
+ </div>
+
+ <div class="footer">PARVOZ FM © 2026 · SIZNING PARVOZINGIZ</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function notify(message){
+ const box=document.getElementById('toast');
+ box.textContent=message;
+ box.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>box.style.display='none',2800);
+}
+
+function editProfile(){
+ const oldName=document.getElementById('displayName').textContent;
+ const oldUser=document.getElementById('displayUser').textContent.replace('@','');
+ const name=prompt('Ismingizni kiriting:',oldName);
+ if(name===null)return;
+ const username=prompt('Username kiriting:',oldUser);
+ if(username===null)return;
+ const cleanName=name.trim()||'Mehmon';
+ const cleanUser=username.trim().replace(/^@/,'')||'username';
+ document.getElementById('displayName').textContent=cleanName;
+ document.getElementById('displayUser').textContent='@'+cleanUser;
+ try{
+  localStorage.setItem('parvoz_profile_name',cleanName);
+  localStorage.setItem('parvoz_profile_user',cleanUser);
+ }catch(e){}
+}
+
+document.getElementById('photo').addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/'))return notify('Rasm faylini tanlang.');
+ const reader=new FileReader();
+ reader.onload=()=>{
+  document.getElementById('avatar').innerHTML='<img src="'+reader.result+'" alt="Profil rasmi">';
+  try{localStorage.setItem('parvoz_profile_photo',reader.result)}catch(e){notify('Rasm katta. Kichikroq rasm tanlang.')}
+ };
+ reader.readAsDataURL(file);
+});
+
+try{
+ const name=localStorage.getItem('parvoz_profile_name');
+ const user=localStorage.getItem('parvoz_profile_user');
+ const photo=localStorage.getItem('parvoz_profile_photo');
+ if(name)document.getElementById('displayName').textContent=name;
+ if(user)document.getElementById('displayUser').textContent='@'+user;
+ if(photo)document.getElementById('avatar').innerHTML='<img src="'+photo+'" alt="Profil rasmi">';
+}catch(e){}
+</script>
+</body>
+</html>

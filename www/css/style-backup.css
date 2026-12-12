@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #101d25;
+  --green: #10a878;
+  --gold: #d6a642;
+  --white: #f1fff9;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #174c3b, var(--bg) 65%);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.topbar {
+  height: 70px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-btn {
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font-size: 29px;
+  cursor: pointer;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.brand span, h1 span, .side-menu h2 span {
+  color: var(--gold);
+}
+
+.live {
+  color: #10d99a;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.live i, .connection i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10d99a;
+  margin-right: 5px;
+}
+
+.radio-panel {
+  min-height: 76vh;
+  padding: 45px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mic-icon {
+  width: 92px;
+  height: 92px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  color: var(--gold);
+  box-shadow: 0 0 30px #d6a64230;
+  animation: glow 3s infinite;
+}
+
+.eyebrow {
+  margin-top: 30px;
+  color: #b5c9c0;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(35px, 10vw, 48px);
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+.slogan {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+.visualizer {
+  height: 55px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 25px 0;
+}
+
+.visualizer span {
+  width: 4px;
+  height: 12px;
+  border-radius: 5px;
+  background: var(--green);
+  animation: wave 0.8s ease-in-out infinite alternate;
+}
+
+.visualizer span:nth-child(3n) { animation-delay: .3s; }
+.visualizer span:nth-child(2n) { animation-delay: .5s; }
+
+.play-btn {
+  width: 92px;
+  height: 92px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3d47d, var(--gold));
+  color: #101d25;
+  font-size: 32px;
+  cursor: pointer;
+  box-shadow: 0 0 35px #d6a64255;
+  transition: transform .2s;
+}
+
+.play-btn:active {
+  transform: scale(.92);
+}
+
+.player-status {
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.connection {
+  margin-top: 18px;
+  color: #a8c2b6;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #84958d;
+  font-size: 11px;
+}
+
+.side-menu {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: -290px;
+  width: 270px;
+  height: 100vh;
+  padding: 65px 25px;
+  background: #101d25;
+  border-right: 1px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  transition: left .3s ease;
+}
+
+.side-menu.open {
+  left: 0;
+}
+
+.side-menu a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.side-menu a:active {
+  color: var(--gold);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+@keyframes wave {
+  to { height: 42px; }
+}
+
+@keyframes glow {
+  50% { box-shadow: 0 0 40px #d6a64270; }
+}
+
+/* PARVOZ FM BLACK MENU */
+.side-menu {
+  background: #050505;
+  border-right: 1px solid #d6a642;
+  padding: 75px 22px 30px;
+  gap: 14px;
+}
+
+.side-menu h2 {
+  color: #ffffff;
+  font-size: 23px;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.side-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #252525;
+  border-radius: 12px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.side-menu a:active {
+  background: #104b39;
+  border-color: #10a878;
+  color: #ffffff;
+  transform: scale(.97);
+}
+
+.close-btn {
+  color: #d6a642;
+}
+
+.side-menu a.active {
+  background: linear-gradient(100deg, #104b39, #10251f);
+  border-color: #10a878;
+  color: #d6a642;
+  box-shadow: 0 0 14px #10a87825;
+}
+
+.side-menu a:hover {
+  border-color: #d6a642;
+}
+
+.side-menu a:focus-visible {
+  outline: 2px solid #d6a642;
+  outline-offset: 3px;
+}

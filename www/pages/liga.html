@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARVOZ LIGA</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{background:#080910;color:#fff}
+.liga-wrap{max-width:600px;margin:auto;padding:20px 16px 40px}
+.liga-hero{text-align:center;padding:28px 16px;
+background:linear-gradient(145deg,#17102d,#101827);
+border:1px solid #38305b;border-radius:22px;margin-bottom:18px}
+.liga-icon{font-size:43px;margin-bottom:10px}
+.liga-hero h1{font-size:27px;letter-spacing:2px;margin:5px 0}
+.liga-hero h1 span{color:#b68cff}
+.liga-hero p{font-size:12px;letter-spacing:1.5px;color:#aaa;margin:9px 0 0}
+.liga-card{background:#11131e;border:1px solid #292b3b;
+border-radius:18px;padding:19px;margin-bottom:15px}
+.section-title{font-size:16px;font-weight:800;margin:0 0 15px}
+.status{display:inline-block;color:#8effc1;background:#123324;
+padding:6px 11px;border-radius:20px;font-size:11px;margin-bottom:13px}
+.question-empty{text-align:center;padding:25px 10px;color:#aaa}
+.question-empty .big{font-size:35px;margin-bottom:10px}
+.question-empty strong{display:block;color:#fff;font-size:16px;margin-bottom:7px}
+.question-empty p{font-size:13px;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#191b29;border-radius:14px;padding:16px;text-align:center}
+.stat .number{font-size:25px;font-weight:900;color:#c19aff}
+.stat small{display:block;color:#aaa;font-size:11px;margin-top:5px}
+.rank-row{display:flex;align-items:center;gap:12px;
+padding:13px 0;border-bottom:1px solid #292b38}
+.rank-row:last-child{border:0}
+.rank-num{width:30px;height:30px;display:grid;place-items:center;
+border-radius:9px;background:#242238;color:#c9a7ff;font-weight:800}
+.rank-info{flex:1}
+.rank-info strong{font-size:13px;display:block}
+.rank-info small{font-size:11px;color:#888}
+.rank-points{font-size:13px;color:#c19aff;font-weight:800}
+.liga-note{font-size:12px;color:#888;text-align:center;line-height:1.6;margin:18px 5px}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="menu-btn" onclick="history.back()">←</button>
+<div class="brand">PARVOZ <span>FM</span></div>
+</header>
+
+<main class="liga-wrap">
+<section class="liga-hero">
+<div class="liga-icon">🏆</div>
+<h1>PARVOZ <span>LIGA</span></h1>
+<p>BILIMINGIZNI SINANG. YETAKCHILIKKA INTILING!</p>
+</section>
+
+<section class="liga-card">
+<div class="status">● LIGA MAYDONI</div>
+<h2 class="section-title">🧠 Bugungi savol</h2>
+<div class="question-empty">
+<div class="big">❔</div>
+<strong>Hozircha faol savol yo‘q</strong>
+<p>Admin yangi savol joylaganida, u shu yerda paydo bo‘ladi. Birinchilardan bo‘lib javob bering!</p>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat">
+<div class="number">0</div>
+<small>MENING BALLARIM</small>
+</div>
+<div class="stat">
+<div class="number">—</div>
+<small>MENING O‘RINIM</small>
+</div>
+</section>
+
+<section class="liga-card" style="margin-top:16px">
+<h2 class="section-title">🥇 TOP-10 ISHTIROKCHILAR</h2>
+<div class="question-empty">
+<div class="big">🏅</div>
+<strong>Reyting hali shakllanmagan</strong>
+<p>Savollarga javoblar kelishi bilan eng bilimdon ishtirokchilar shu yerda ko‘rinadi.</p>
+</div>
+</section>
+
+<p class="liga-note">PARVOZ LIGA — bilim, tezkorlik va intellekt maydoni.<br>Har bir to‘g‘ri javob sizni g‘alabaga yaqinlashtiradi!</p>
+</main>
+</body>
+</html>
