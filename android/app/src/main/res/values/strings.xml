@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PARVOZ FM</string>
+    <string name="title_activity_main">PARVOZ FM</string>
+    <string name="package_name">uz.parvoz.fm</string>
+    <string name="custom_url_scheme">uz.parvoz.fm</string>
+</resources>
