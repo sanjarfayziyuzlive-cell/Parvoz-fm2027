@@ -10,19 +10,19 @@
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}
-.menu-toggle{background:linear-gradient(145deg,#555,#171717);color:#fff;border:1px solid #999;border-radius:9px;width:40px;height:38px;font-size:21px}
-.profile-menu{display:none;position:absolute;top:55px;left:15px;z-index:20;width:220px;background:#171717;border:1px solid #888;border-radius:13px;padding:9px;box-shadow:0 10px 25px #000}
-.profile-menu.open{display:block}
-.profile-menu a{display:flex;align-items:center;gap:12px;padding:13px 10px;color:#fff;text-decoration:none;font-size:13px;border-bottom:1px solid #333}
-.profile-menu a:last-child{border-bottom:0}
-.profile-menu a span{color:#ccc;font-size:18px;width:24px;text-align:center}
-.menu-toggle{background:linear-gradient(145deg,#444,#171717);color:#eee;border:1px solid #888;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:bold}
-.profile-menu{display:none;background:linear-gradient(145deg,#242424,#101010);border:1px solid #777;border-radius:15px;padding:9px;margin-bottom:20px;box-shadow:0 8px 25px #000}
-.profile-menu.open{display:block}
-.profile-menu a{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:4px 0;border-radius:10px;color:#eee;text-decoration:none;font-size:13px;font-weight:bold;border:1px solid #333}
-.profile-menu a:active{background:#555;border-color:#bbb}
-.profile-menu a span{width:25px;text-align:center;color:#ccc;font-size:18px}
-.menu-caption{color:#aaa;font-size:9px;letter-spacing:2px;padding:7px 12px 9px;font-weight:bold}
+
+
+
+
+
+
+
+
+
+
+
+
+
 .wrap{max-width:650px;margin:auto;padding:15px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
 .back{color:#fff;text-decoration:none;background:#202020;padding:9px 13px;border-radius:10px;font-size:12px}
@@ -78,17 +78,10 @@ button:active{transform:scale(.98)}
  <div class="top">
   <a class="back" href="../index.html">← Ortga</a>
   <div class="logo">PARVOZ <span>FM</span></div>
-  <button class="menu-toggle" onclick="toggleProfileMenu()">☰ MENYU</button>
+
  </div>
 
- <nav class="profile-menu" id="profileMenu">
-  <div class="menu-caption">PARVOZ FM MENYUSI</div>
-  <a href="../index.html"><span>⌂</span>Bosh sahifa</a>
-  <a href="liga.html"><span>🏆</span>Parvoz liga</a>
-  <a href="about.html"><span>ℹ</span>Biz haqimizda</a>
-  <a href="tabriklar.html"><span>🎁</span>Tabriklar</a>
-  <a href="donat.html"><span>♡</span>Donat</a>
- </nav>
+
 
  <div class="eyebrow">PROFIL KO‘RINISHI</div>
  <h1>Mening profilim</h1>
@@ -142,14 +135,7 @@ button:active{transform:scale(.98)}
  <div class="section-title">MENING SHAXSIY BO‘LIMLARIM</div>
 
  <div class="big-buttons">
-  <button class="big-btn" onclick="notify('O‘yinlardagi ballaringiz PARVOZ LIGA tizimiga ulangach ko‘rinadi.')">
-   <div class="big-icon">🎮</div>
-   <div class="big-text">
-    <strong>O‘yinlardagi ballari</strong>
-    <small>Barcha o‘yinlardan to‘plangan ballar</small>
-   </div>
-   <span class="arrow">›</span>
-  </button>
+
 
   <button class="big-btn" onclick="notify('Sizning sertifikatlaringiz shu bo‘limda ko‘rinadi.')">
    <div class="big-icon">📜</div>
@@ -169,14 +155,7 @@ button:active{transform:scale(.98)}
    <span class="arrow">›</span>
   </button>
 
-  <button class="big-btn" onclick="notify('O‘yin reytingi PARVOZ LIGA tizimiga ulangach ochiladi.')">
-   <div class="big-icon">🥇</div>
-   <div class="big-text">
-    <strong>O‘yindagi reyting</strong>
-    <small>PARVOZ LIGA bo‘yicha o‘rningiz</small>
-   </div>
-   <span class="arrow">›</span>
-  </button>
+
  </div>
 
  <div class="footer">PARVOZ FM © 2026 · SIZNING PARVOZINGIZ</div>
@@ -185,13 +164,7 @@ button:active{transform:scale(.98)}
 <div class="toast" id="toast"></div>
 
 <script>
-function toggleProfileMenu(){
- document.getElementById('profileMenu').classList.toggle('open');
-}
 
-function toggleProfileMenu(){
- document.getElementById('profileMenu').classList.toggle('open');
-}
 
 function notify(message){
  const box=document.getElementById('toast');

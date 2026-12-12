@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>PARVOZ NONSTOP — Admin</title>
+<script src="../js/admin-auth.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:22px 10px}
+header h1{color:#ffdf65;margin:0;font-size:27px}
+header p{color:#aaa;font-size:12px;letter-spacing:2px}
+.panel{max-width:600px;margin:15px auto;background:#1b1b1b;border:1px solid #39332a;border-radius:18px;padding:20px}
+h2{font-size:17px;color:#ffdf65;margin-top:0}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#292929;border:1px solid #484848;border-radius:9px;color:white;font-size:14px}
+label{font-size:12px;color:#bbb}
+button{border:0;border-radius:9px;padding:13px;font-weight:bold;cursor:pointer}
+.gold{background:#ffdf65;color:#111;width:100%}
+.start{background:#16834c;color:white}
+.stop{background:#a83232;color:white}
+.program{background:#242424;border:1px solid #444;border-radius:12px;padding:14px;margin-top:12px}
+.program h3{margin:0 0 8px;color:#ffdf65}
+.program p{font-size:12px;color:#bbb}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.status{color:#20d477;font-weight:bold;text-align:center}
+small{color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>PARVOZ NONSTOP</h1>
+<p>EFIR BOSHQARUV PANELI</p>
+</header>
+
+<section class="panel">
+<h2>YANGI DASTUR QO‘SHISH</h2>
+
+<label>Dastur nomi</label>
+<input id="programTitle" placeholder="Masalan: Tonggi kayfiyat">
+
+<label>Dastur tavsifi</label>
+<textarea id="programDescription" rows="3" placeholder="Dastur haqida qisqacha"></textarea>
+
+<label>Efir sanasi</label>
+<input id="programDate" type="date">
+
+<label>Boshlanish vaqti</label>
+<input id="programTime" type="time">
+
+<label>Audio fayl (MP3)</label>
+<input id="programAudio" type="file" accept="audio/mpeg,audio/mp3,.mp3">
+
+<button class="gold" id="saveProgram">DASTURNI SAQLASH</button>
+</section>
+
+<section class="panel">
+<h2>EFIR BOSHQARUVI</h2>
+<p class="status" id="broadcastStatus">● EFIR TO‘XTATILGAN</p>
+<div id="currentProgram"><small>Hozir efirda dastur yo‘q.</small></div>
+<div class="actions">
+<button class="start" id="startBroadcast">EFIRNI BOSHLASH</button>
+<button class="stop" id="stopBroadcast">EFIRNI TO‘XTATISH</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>SAQLANGAN DASTURLAR</h2>
+<div id="programList"><small>Hozircha dasturlar yo‘q.</small></div>
+</section>
+
+<script src="../js/nonstop-admin.js" defer></script>
+</body>
+</html>

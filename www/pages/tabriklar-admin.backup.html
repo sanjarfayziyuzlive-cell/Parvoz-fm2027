@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabriklar boshqaruvi | PARVOZ FM</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{background:#090911;color:white}
+.admin-wrap{max-width:700px;margin:auto;padding:20px 16px 40px}
+.hero,.admin-card{background:linear-gradient(145deg,#1b1928,#111827);border:1px solid #37304a;border-radius:18px;padding:18px;margin-bottom:16px}
+.hero{text-align:center;background:linear-gradient(135deg,#24133d,#102c3b);border-color:#594075}
+.hero p,.note{color:#bcb5ce;line-height:1.6}
+.admin-card h2{font-size:18px;margin:0 0 14px}
+.field{margin:12px 0}
+.field label{display:block;color:#c9c2d8;font-size:13px;margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px;border-radius:11px;border:1px solid #55466b;background:#100f1a;color:white;font-size:15px}
+.btn{margin:5px 5px 5px 0;padding:9px 12px;border:1px solid #55436f;border-radius:9px;background:#241a35;color:white}
+.btn.primary{background:linear-gradient(90deg,#803fc1,#286f9e)}
+.btn.danger{background:#351a24;border-color:#9b424b;color:#ffb5bd}
+.item{padding:14px 0;border-bottom:1px solid #393149}
+.item:last-child{border:0}
+.item p{white-space:pre-wrap;line-height:1.6}
+.small{font-size:12px;color:#aaa2ba;line-height:1.7}
+audio,video{width:100%;margin-top:9px}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="menu-btn" onclick="history.back()">←</button>
+<div class="brand">PARVOZ <span>FM</span></div>
+</header>
+<main class="admin-wrap">
+<section class="hero">
+<div style="font-size:40px">🎙️</div>
+<h1>TABRIKLAR BOSHQARUVI</h1>
+<p>Bepul va maxsus tabriklarni boshqarish paneli.</p>
+</section>
+
+<section class="admin-card">
+<h2>💌 Bepul tabriklar</h2>
+<div id="freeAdminGreetings">Yuklanmoqda...</div>
+</section>
+
+<section class="admin-card">
+<h2>🌟 Kun tabrigini tanlash</h2>
+<select id="dailySelect" style="width:100%;padding:12px;background:#100f1a;color:white;border:1px solid #55436f;border-radius:10px">
+<option value="">Tabrik tanlang</option>
+</select>
+<button class="btn primary" id="setDaily">Kun tabrigi qilib belgilash</button>
+<div id="dailyAdminMessage" class="small"></div>
+</section>
+
+<section class="admin-card">
+<h2>🎧🎬 Maxsus audio yoki video qo‘shish</h2>
+<form id="specialForm">
+<div class="field">
+<label>Sarlavha</label>
+<input id="specialTitle" maxlength="100" required placeholder="Tabrik sarlavhasi">
+</div>
+<div class="field">
+<label>Media turi</label>
+<select id="specialType">
+<option value="audio">Audio tabrik</option>
+<option value="video">Video tabrik</option>
+</select>
+</div>
+<div class="field">
+<label>Fayl tanlang</label>
+<input id="specialFile" type="file" accept="audio/*,video/*" required>
+</div>
+<button class="btn primary" type="submit">SAQLASH</button>
+<div id="specialMessage" class="small"></div>
+</form>
+</section>
+
+<section class="admin-card">
+<h2>📚 Saqlangan maxsus tabriklar</h2>
+<div id="specialAdminList">Yuklanmoqda...</div>
+</section>
+
+<section class="admin-card">
+<h2>🏆 Haftalik va oylik reyting</h2>
+<div id="adminRanking"></div>
+<button class="btn primary" id="announceWinner">Haftalik g‘olibni e’lon qilish</button>
+<div id="winnerMessage" class="small"></div>
+</section>
+
+<p class="note">Eslatma: ma’lumotlar hozircha shu qurilmaning brauzer xotirasida saqlanadi. Bu panel parol bilan himoyalanmagan.</p>
+</main>
+<script src="../js/tabriklar-admin.js"></script>
+</body>
+</html>

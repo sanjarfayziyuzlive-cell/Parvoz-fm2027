@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabriklar | PARVOZ FM</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{background:#090911;color:white}
+.greetings-page{max-width:650px;margin:auto;padding:20px 16px 40px}
+.hero,.panel,.greeting-card{background:linear-gradient(145deg,#1b1928,#111827);border:1px solid #37304a;border-radius:18px;padding:18px;margin-bottom:16px}
+.hero{text-align:center;padding:26px 18px;background:linear-gradient(135deg,#21143c,#102b3b);border-color:#49336c}
+.hero-icon{font-size:42px}
+.hero p,.muted{color:#b8b4ce;line-height:1.6}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 9px}
+.field{margin:12px 0}
+.field label{display:block;color:#d8c9ef;margin-bottom:7px;font-size:14px}
+.field input,.field textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #55436f;background:#151321;color:white;font-size:15px}
+.field textarea{min-height:115px;resize:vertical}
+.btn{border:1px solid #49365f;border-radius:11px;padding:11px 14px;background:#1b1728;color:#e4d7f5;font-size:14px;margin:4px 4px 4px 0}
+.btn.primary{background:linear-gradient(90deg,#7439a8,#286f9e);border-color:#a66be0;color:white;font-weight:bold}
+.btn.heart{color:#ff9eae}
+.btn:disabled{opacity:.5}
+.status{font-size:13px;color:#d8c5ff;margin-top:8px}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:10px 0 14px}
+.tabs button{white-space:nowrap}
+.greeting-card{padding:15px}
+.greeting-info{font-size:13px;color:#aaa4bc;line-height:1.7}
+.greeting-text{white-space:pre-wrap;line-height:1.6;margin:10px 0}
+.empty{text-align:center;padding:20px;color:#aaa4bc}
+audio,video{width:100%;margin-top:10px;border-radius:10px}
+.small{font-size:12px;color:#aaa4bc}
+.rank-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #393149}
+a{color:#d8c5ff}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="menu-btn" onclick="history.back()">←</button>
+<div class="brand">PARVOZ <span>FM</span></div>
+</header>
+
+<main class="greetings-page">
+<section class="hero">
+<div class="hero-icon">🎁</div>
+<h1>TABRIKLAR</h1>
+<p>Yurakdan aytilgan tilaklar va unutilmas lahzalar.</p>
+<div class="muted">OVOZINGIZ — BIZNING PARVOZIMIZ</div>
+</section>
+
+<section class="panel">
+<h2>💌 Bepul tabrik yuborish</h2>
+<p class="muted">Kuniga bitta tabrik. Matn 300 belgigacha.</p>
+<form id="freeGreetingForm">
+<div class="field">
+<label for="freeGreetingRecipient">Kimga atalgan?</label>
+<input id="freeGreetingRecipient" maxlength="80" required placeholder="Ismni kiriting">
+</div>
+<div class="field">
+<label for="freeGreetingText">Tabrik matni</label>
+<textarea id="freeGreetingText" maxlength="300" required placeholder="Samimiy tilagingizni yozing..."></textarea>
+<div class="small" id="freeGreetingCounter">0/300</div>
+</div>
+<label class="muted"><input id="freeGreetingAnonymous" type="checkbox"> Anonim yuborish</label>
+<br><button class="btn primary" type="submit">YUBORISH</button>
+<div class="status" id="freeGreetingMessage" role="status"></div>
+</form>
+</section>
+
+<section class="panel">
+<h2>📬 Mening tabriklarim</h2>
+<div id="myGreetings" class="empty">Hozircha tabriklaringiz yo‘q.</div>
+</section>
+
+<section class="panel">
+<h2>🔔 Bildirishnomalar</h2>
+<div id="myNotifications" class="muted">Hozircha bildirishnomalar yo‘q.</div>
+</section>
+
+<section class="panel">
+<h2>🌟 Kun tabrigi</h2>
+<div id="dailyGreeting" class="empty">Kun tabrigi hali tanlanmagan.</div>
+</section>
+
+<section class="panel">
+<h2>🏆 Reytinglar</h2>
+<div class="tabs">
+<button class="btn primary" id="weeklyTab">Haftalik</button>
+<button class="btn" id="monthlyTab">Oylik</button>
+</div>
+<div id="greetingRanking"></div>
+</section>
+
+<section class="panel">
+<h2>💜 Tabriklar arxivi</h2>
+<div id="greetingArchive"><div class="empty">Hozircha e’lon qilingan tabriklar yo‘q.</div></div>
+</section>
+
+<section class="panel">
+<h2>🎧 Maxsus audio va video tabriklar</h2>
+<div id="specialGreetings"><div class="empty">Maxsus tabriklar tez orada joylanadi.</div></div>
+<a href="https://t.me/parvozfm" target="_blank" rel="noopener">PARVOZ FM Telegram kanaliga o‘tish</a>
+</section>
+
+<footer class="small" style="text-align:center;margin-top:25px">
+PARVOZ FM © 2026<br>OVOZINGIZ — BIZNING PARVOZIMIZ
+</footer>
+</main>
+<script src="../js/tabriklar.js"></script>
+</body>
+</html>
